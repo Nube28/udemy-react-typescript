@@ -1,26 +1,26 @@
-import MiBoton from "./components/MiBoton";
-// voy en el curso 23
-const App = () => {
-  const user = {
-    username: "",
-    email: "ola@ola.com",
-    imgUrl: "https://i.pravatar.cc/150?img=3",
-    loggedIn: true,
-  };
+import ProductItem from "./components/ProductItem";
 
-  if (!user.loggedIn) {
-    return <p>no se inicio sesion</p>;
-  }
+const App = () => {
+
+  const products = [
+    { title: "Col", id: 1},
+    { title: "Ajo", id: 2},
+    { title: "Manzana", id: 3},
+  ];
 
   return (
-    <>
-      <h1>hola {user.username ? user.username : 'Usuario'}
-      </h1>
-      <h2>{user.email}</h2>
-      <img src={user.imgUrl} alt={`imagen - ${user.username}`} width="100" />
-      <MiBoton></MiBoton>
-      <MiBoton></MiBoton>
-    </>
+    <div>
+      <h1>Listas</h1>
+      <ul>
+        <li>
+          {products.map((product) => {
+            return(
+              <ProductItem key={product.id} title={product.title} id={product.id} />
+            )
+          })}
+        </li>
+      </ul>
+    </div>
   );
 };
 
